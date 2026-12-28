@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h1>{{ 'Create account' if register else 'Log in' }}</h1><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if register %}<input name="name" class="form-control mb-2" placeholder="Name" required><select name="role" class="form-select mb-2"><option value="student">Student</option><option value="faculty">Faculty</option></select>{% endif %}
+<input name="email" type="email" class="form-control mb-2" placeholder="Email" required><input name="password" type="password" class="form-control mb-2" placeholder="Password" required>
+<button class="btn btn-primary">{{ 'Create account' if register else 'Log in' }}</button></form>
+<a href="{{ '/login' if register else '/register' }}">{{ 'I have an account' if register else 'Create an account' }}</a>{% endblock %}

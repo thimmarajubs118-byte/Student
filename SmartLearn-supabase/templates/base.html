@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartLearn</title><link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<style>.navbar{background:#6338D8}.btn-primary{--bs-btn-bg:#6338D8;--bs-btn-border-color:#6338D8;--bs-btn-hover-bg:#4b25b3}body{background:#EAF3FF}main{max-width:850px}</style></head>
+<body><nav class="navbar navbar-dark px-3"><a class="navbar-brand" href="/">SmartLearn</a>
+{% if user %}<form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-light btn-sm">Log out {{ user.name }}</button></form>{% endif %}</nav>
+<main class="container py-4">{% for m in get_flashed_messages() %}<div class="alert alert-info">{{ m }}</div>{% endfor %}{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}{% block body %}{% endblock %}</main><script src="/static/app.js"></script></body></html>
